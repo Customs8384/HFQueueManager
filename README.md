@@ -4,11 +4,22 @@
 
 It keeps a long queue of repositories moving and survives the things that interrupt long downloads: dropped connections, a sleeping NAS, a closed laptop, a killed process. It is one C# source file, built with the compiler that ships with Windows. No SDK, no NuGet packages, no installer.
 
-> **Status: release candidate.** The build, the log retention tests (18 checks) and the Queue tab have been run on Windows. GitHub Actions CI has also passed the static check, log retention tests and Windows C# 5 build; the Windows build artifact was uploaded successfully. A long run over a share remains outstanding, and the automated tests are new and small. Verify results on a test library before you rely on this for data you cannot download again. Not affiliated with or endorsed by Hugging Face.
+> **Status: release candidate.** The build, the log retention tests (18 checks) and the Queue tab have been run on Windows. GitHub Actions CI has also passed the static check, log retention tests and Windows C# 5 build; the Windows build artifact was uploaded successfully. The author reports extensive real-NAS usage, including interruption/reconnection testing and retesting of a fixed slow-connection bug. Automated regression coverage remains focused on the current CI checks. Verify results on a test library before you rely on this for data you cannot download again. Not affiliated with or endorsed by Hugging Face.
 
 - [About the project](ABOUT.md): the problem it solves and its design principles.
 - [The story behind it](STORY.md): why it was built.
 
+## Screenshots
+
+### Dashboard
+
+![HF Queue Manager dashboard](docs/screenshots/Dashboard_View.jpeg)
+
+### Queue / Repos
+
+![HF Queue Manager queue and repository management](docs/screenshots/Queue_Repos.jpeg)
+
+[View all six screenshots](docs/SCREENSHOTS.md), including Browse & Search, Console Output, Activity Log, and Settings.
 ## Why it exists
 
 Pulling hundreds of gigabytes of models onto a NAS means days of downloading. Browsers and one-shot scripts give up halfway and leave you guessing which files are good. HF Queue Manager treats the download as a queue that can be stopped and resumed at any point, and treats the result as something to verify, not assume.
@@ -83,7 +94,7 @@ Every setting is described in [docs/SETTINGS.md](docs/SETTINGS.md).
 
 - One stream per file. The `Connections / Repo` setting is shown as unused: it is saved, but the engine does not read it.
 - Downloads come from the `main` revision, pinned to the commit seen when the repo starts.
-- Automated tests currently focus on log retention and the log mirror. The log retention harness has passed on Windows (18 checks, 0 failures), and GitHub Actions CI has passed static checks, retention tests and the Windows build. Broader automated coverage remains outstanding. Other functionality relies on manual checks, and a long SMB/share run remains outstanding.
+- Automated tests currently focus on log retention and the log mirror. The log retention harness has passed on Windows (18 checks, 0 failures), and GitHub Actions CI has passed static checks, retention tests and the Windows build. Broader automated coverage remains outstanding. Other functionality relies heavily on manual validation; the author reports extensive real-NAS SMB testing as complete.
 - A hash check can only prove a file matches what Hugging Face reported. Files without a hash (small text files) are checked by size.
 - Check Updates reports that a newer commit exists; it does not download it.
 - Sizes are exact when they come from the repo's file list, the tree listing or a manifest. `usedStorage` is approximate and can include old revisions. The on-disk size is used only for repos marked Completed.
@@ -93,7 +104,7 @@ Every setting is described in [docs/SETTINGS.md](docs/SETTINGS.md).
 
 ## Roadmap
 
-Next: complete the manual checklist and a long run over a share, then release the final version, with the same code as the last release candidate. After that: include and exclude patterns per repo, segmented downloads, long and reserved path handling, an injectable file layer for deterministic fault tests, and splitting the source into several files.
+Next: publish the tested release candidate with a downloadable Windows package; a separately versioned final release can follow. The author considers manual and NAS testing complete. After that: include and exclude patterns per repo, segmented downloads, long and reserved path handling, an injectable file layer for deterministic fault tests, and splitting the source into several files.
 
 ## License
 

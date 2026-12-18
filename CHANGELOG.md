@@ -9,10 +9,10 @@ Release candidate. The code is the same as 3.1.1-beta; only the version and the 
 - The log retention harness passes: 18 checks, 0 failures (P01-P11).
 - The Queue tab runs with downloads active; Apply Order after a move no longer raises an error (3.1.1-beta fix).
 
-### Still outstanding before the final release
-- A long run over the share, including a cable pull.
-- A green first CI run on GitHub.
-- Manual checklist steps 27-33 recorded as passed in full.
+### Release validation update (2026-12-18)
+- GitHub Actions static check, Windows retention tests, and Windows C# 5 build passed; a Windows build artifact was uploaded.
+- The author reports extensive testing on a real SMB NAS, including connection interruptions, recovery, and retesting of the resolved slow-connection issue on v3.1.1-rc1.
+- The author considers testing complete. Individual outcomes of checklist steps 27-33 are not separately recorded here; see `docs/RELEASE_VALIDATION.md` for observed and reported evidence.
 
 ## v3.1.1-beta (2026-12-17)
 
