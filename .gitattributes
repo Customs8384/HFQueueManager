@@ -1,0 +1,15 @@
+# Normalise line endings in the repository; check out as the platform expects.
+* text=auto
+
+*.cs        text diff=csharp
+*.manifest  text
+*.config    text
+*.md        text
+*.txt       text
+
+# Windows batch files must keep CRLF or cmd.exe can misread labels and multi-line commands.
+*.bat       text eol=crlf
+
+# Tooling run on Linux CI
+*.py        text eol=lf
+*.yml       text eol=lf
