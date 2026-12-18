@@ -1,0 +1,51 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  static-check:
+    name: Static check (brackets, C# 5 syntax, duplicate methods)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run static check
+        run: python tools/static_check.py HFQueueManager.cs
+      - name: Check the harness
+        run: python tools/static_check.py tools/tests/HFQMPruneTests.cs
+      - name: Check version numbers agree
+        run: python tools/bump_version.py --check
+
+  retention-tests:
+    name: Log retention tests (compiled with the app)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the harness
+        shell: cmd
+        run: |
+          "%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /out:HFQMPruneTests.exe /main:HFQMTests.Runner /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /r:System.Security.dll HFQueueManager.cs tools\tests\HFQMPruneTests.cs
+          if errorlevel 1 exit /b 1
+          HFQMPruneTests.exe
+
+  build:
+    name: Build with the Windows C# 5 compiler
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: build.bat nopause
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HFQueueManager-win-x64
+          path: |
+            HFQueueManager.exe
+            HFQueueManager.exe.config
+          if-no-files-found: error

@@ -1,0 +1,37 @@
+# Build output (publish the exe as a GitHub Release asset instead)
+*.exe
+*.pdb
+*.obj
+bin/
+obj/
+
+# Per-user data and runtime files: never commit these
+settings.ini
+startup_crash.log
+logsync.state
+console_debug*.log*
+download_history.log
+repos.txt
+completed.txt
+repo_sizes.txt
+_hfqm_logs/
+*.hfqm.json
+*.part
+*.corrupt-*
+*.conflict-*
+*.hdr
+
+# Release packages
+*.zip
+
+# Editors and OS
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
