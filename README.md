@@ -1,4 +1,4 @@
-# HF Queue Manager
+﻿# HF Queue Manager
 
 **A Windows desktop manager for discovering, queueing, downloading, organizing and verifying [Hugging Face](https://huggingface.co) model repositories** on a local disk or a network share.
 
@@ -8,6 +8,14 @@ It keeps a long queue of repositories moving and survives the things that interr
 
 - [About the project](ABOUT.md): the problem it solves and its design principles.
 - [The story behind it](STORY.md): why it was built.
+
+## Download HF Queue Manager
+
+[![Download HF Queue Manager v3.1.1-rc1](https://img.shields.io/badge/Download-v3.1.1--rc1-brightgreen?style=for-the-badge)](https://github.com/Customs8384/HFQueueManager/releases/download/v3.1.1-rc1/HFQueueManager_v3.1.1-rc1_Win10_x64.zip)
+
+**Windows 10/11 x64** | No installer required | **Pre-release**
+
+[Direct ZIP download](https://github.com/Customs8384/HFQueueManager/releases/download/v3.1.1-rc1/HFQueueManager_v3.1.1-rc1_Win10_x64.zip) · [Release notes and SHA-256](https://github.com/Customs8384/HFQueueManager/releases/tag/v3.1.1-rc1)
 
 ## Screenshots
 
@@ -20,6 +28,7 @@ It keeps a long queue of repositories moving and survives the things that interr
 ![HF Queue Manager queue and repository management](docs/screenshots/Queue_Repos.jpeg)
 
 [View all six screenshots](docs/SCREENSHOTS.md), including Browse & Search, Console Output, Activity Log, and Settings.
+
 ## Why it exists
 
 Pulling hundreds of gigabytes of models onto a NAS means days of downloading. Browsers and one-shot scripts give up halfway and leave you guessing which files are good. HF Queue Manager treats the download as a queue that can be stopped and resumed at any point, and treats the result as something to verify, not assume.
@@ -104,8 +113,9 @@ Every setting is described in [docs/SETTINGS.md](docs/SETTINGS.md).
 
 ## Roadmap
 
-Next: publish the tested release candidate with a downloadable Windows package; a separately versioned final release can follow. The author considers manual and NAS testing complete. After that: include and exclude patterns per repo, segmented downloads, long and reserved path handling, an injectable file layer for deterministic fault tests, and splitting the source into several files.
+The tested v3.1.1-rc1 candidate is published with a downloadable Windows package; a separately versioned final release can follow. The author considers manual and NAS testing complete. After that: include and exclude patterns per repo, segmented downloads, long and reserved path handling, an injectable file layer for deterministic fault tests, and splitting the source into several files.
 
 ## License
 
 [MIT](LICENSE).
+
