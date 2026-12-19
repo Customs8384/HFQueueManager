@@ -2,20 +2,20 @@
 
 ## Automated checks
 
-GitHub Actions passed static C# 5 checks, Windows log retention tests, and Windows C# 5 compilation. The build workflow uploaded the `HFQueueManager-win-x64` artifact. The log retention harness was also reported as passing 18 checks with zero failures.
+GitHub Actions passed static C# 5 checks, Windows log retention tests, and Windows C# 5 compilation. The build workflow uploaded the `HFQueueManager-win-x64` artifact. I also ran the log retention harness on Windows: 18 checks, 0 failures.
 
 ## Real NAS validation
 
-The project author reports extensive testing of v3.1.1-rc1 against a real SMB NAS, including connection interruptions and recovery. Testing revealed a slow-connection issue, which was fixed and retested. The author considers the release candidate's testing complete.
+I tested v3.1.1-rc1 extensively against my own SMB NAS, including connection drops and recovery. Testing turned up a slow-connection bug, which I fixed and retested. I consider the release candidate's testing complete.
 
-Screenshots show 197 of 841 repositories marked complete, a reachable SMB target, and model data on a mapped NAS. Windows Explorer properties for selected model directories show 2,454 files, 312 folders, and 645,382,310,759 logical bytes.
+My screenshots show 197 of 841 repositories marked complete, a reachable SMB target, and model data on a mapped NAS. Windows Explorer properties for selected model folders show 2,454 files, 312 folders, and 645,382,310,759 bytes (about 645 GB).
 
-These screenshots document substantial use but are not an independent verification of every manual checklist step or every stored file's integrity.
+This is my own testing, not an independent check of every manual checklist step or every stored file.
 
 ## Privacy review
 
-A read-only pattern audit covering the first two commits found three matches: two dynamic Authorization-header references and a generic UNC example in README. They were reviewed as non-disclosures. No EXE or PDB was committed. Pattern checks are not formal security assurance.
+I checked the first two commits for tokens and private paths. The only matches were two Authorization-header references in code and a generic UNC example in the README; none of them disclose anything. No EXE or PDB was committed. A pattern search like this is not a formal security review.
 
 ## Release decision
 
-NAS testing and CI are considered complete for this release candidate based on the author's test report and verified workflow results. Future automated SMB integration testing is optional regression coverage. Preserve the v3.1.1-rc1 version until a separate final-version decision, and package only the build executable and required config from the intended commit.
+With my NAS testing done and CI passing, testing for this release candidate is complete. Automated SMB integration tests would be a nice addition later, not a requirement. I'll keep the v3.1.1-rc1 version until I'm ready to tag a final release, and the package contains only the built executable and its config from the release commit.
