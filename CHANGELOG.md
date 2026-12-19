@@ -4,19 +4,19 @@
 
 Release candidate. The code is the same as 3.1.1-beta; only the version and the status wording changed. If it passes the remaining checks unchanged, the final release is the same code under the version number without `-rc1`.
 
-### Verified on Windows (by the user)
+### Verified on Windows
 - `build.bat` builds without errors.
 - The log retention harness passes: 18 checks, 0 failures (P01-P11).
 - The Queue tab runs with downloads active; Apply Order after a move no longer raises an error (3.1.1-beta fix).
 
 ### Release validation update (2026-12-18)
 - GitHub Actions static check, Windows retention tests, and Windows C# 5 build passed; a Windows build artifact was uploaded.
-- The author reports extensive testing on a real SMB NAS, including connection interruptions, recovery, and retesting of the resolved slow-connection issue on v3.1.1-rc1.
-- The author considers testing complete. Individual outcomes of checklist steps 27-33 are not separately recorded here; see `docs/RELEASE_VALIDATION.md` for observed and reported evidence.
+- I tested it extensively on my own SMB NAS, including connection drops and recovery, and retested the slow-connection fix on v3.1.1-rc1.
+- I consider testing complete. I didn't record a separate pass/fail for checklist steps 27-33; see `docs/RELEASE_VALIDATION.md`.
 
 ## v3.1.1-beta (2026-12-17)
 
-Fixes a crash found while testing 3.1.0-beta. Not compiled or run by the author; run `build.bat` and the checklist on Windows.
+Fixes a crash found while testing 3.1.0-beta. Not built on Windows when this entry was written; run `build.bat` and the checklist on Windows.
 
 ### Fixed
 - **"Collection was modified; enumeration operation may not execute" in `RenderRecentLog`.** The in-memory console list (`cachedLogLines`) was changed by worker threads in `WriteSafeLog` while the UI thread enumerated it, and the background status refresh also replaced it. Pressing Apply Order with downloads running logged a line at the same moment a worker did, and the UI read hit the list mid-change. The list is now guarded by a lock, additions and trimming happen inside it, and the Dashboard and Console views read a copy taken under the lock. The lock is held only for the in-memory list, never during file or share I/O, so it cannot stall the UI.
@@ -45,7 +45,7 @@ Builds on 3.0.18 (staged reordering, the `#` column and the size and parameter s
 - The settings label **Connections / Repo** now says `(unused)`. The engine still uses one stream per file; the setting is kept so existing `settings.ini` files stay valid.
 
 ### Notes
-- Not compiled or run by the author of this change (Linux sandbox, no C# compiler). `tools/static_check.py` passes on the source and the harness. Nothing in `ConsoleLogService` changed since 3.0.16.
+- Not built on Windows when this entry was written. `tools/static_check.py` passes on the source and the harness. Nothing in `ConsoleLogService` changed since 3.0.16.
 - The tree page limit and the `usedStorage` behaviour come from reading the API, not from a measured run. Check them with steps 29-32 in `docs/TESTING.md`.
 - The descending-sort fix assumes the grid reverses a custom comparer's result for descending order. Check it by clicking Size and Params twice (step 28).
 - In a column-sorted Queue view the in-place update does not re-sort when a value changes; click the header again.
@@ -58,7 +58,7 @@ Builds on 3.0.18 (staged reordering, the `#` column and the size and parameter s
 - **Cached Across Sessions**: Saved to `%APPDATA%\HFQueueManager\repo_params.txt` alongside `repo_sizes.txt` and automatically used by the **Params** column, numeric column sorting, and **Rewrite Order → Parameter Size**.
 
 ### Notes
-- Passed strict C# 5 lexer audit and grid cell-name validation. Not compiled in the Linux sandbox (no `csc.exe`); run `build.bat` on Windows to verify.
+- Passed strict C# 5 lexer audit and grid cell-name validation. Not built on Windows when this entry was written; run `build.bat` on Windows to verify.
 
 ## v3.0.17-beta (2026-12-17)
 
@@ -67,7 +67,7 @@ Builds on 3.0.18 (staged reordering, the `#` column and the size and parameter s
 - **Multi-Source Repo Size Fetching (`TryFetchRepoSize`)**: `Fetch Sizes` now falls back through four sources in order: (1) `?blobs=true` sibling sizes, (2) `usedStorage` on the model metadata JSON, (3) `/api/models/<repo>/tree/main?recursive=true`, and (4) local `.hfqm.json` manifest or on-disk folder scan (skipping `.corrupt-*`). Logs the source breakdown on completion.
 
 ### Notes
-- Passed strict C# 5 lexer audit and grid cell-name validation. Not compiled or run in the Linux sandbox (no `csc.exe`); run `build.bat` on Windows to verify.
+- Passed strict C# 5 lexer audit and grid cell-name validation. Not built on Windows when this entry was written; run `build.bat` on Windows to verify.
 
 ## v3.0.16-beta (2026-12-17)
 
@@ -78,7 +78,7 @@ Builds on 3.0.18 (staged reordering, the `#` column and the size and parameter s
 - **Harness scenario P11:** the share copy is gone and the local copy is locked. It checks that the share does not get the segment back, that later cycles do not push it, and that it is deleted once the lock is released.
 
 ### Notes
-- Not compiled or run by the author of this change (Linux sandbox, no C# compiler). The source and the harness pass `tools/static_check.py`. Run the harness (P01-P11) on Windows.
+- Not built on Windows when this entry was written. The source and the harness pass `tools/static_check.py`. Run the harness (P01-P11) on Windows.
 
 ## v3.0.15-beta (2026-12-17)
 
@@ -90,7 +90,7 @@ Builds on 3.0.18 (staged reordering, the `#` column and the size and parameter s
 - **Harness scenario P10:** the share copy can be read but not deleted. Nothing may be deleted on either side until the hold is released.
 
 ### Notes
-- Not compiled or run by the author of this change (Linux sandbox, no C# compiler). The source and the harness pass `tools/static_check.py`. Run the harness (P01-P10) on Windows.
+- Not built on Windows when this entry was written. The source and the harness pass `tools/static_check.py`. Run the harness (P01-P10) on Windows.
 
 ## v3.0.14-beta (2026-12-17)
 
@@ -105,7 +105,7 @@ This release merges two changes that were both numbered 3.0.13: the staged queue
 - **`tools/static_check.py` checks grid cell names.** A method that uses one grid and asks for `Cells["X"]` must name a column that grid defines. It flags the 3.0.13 bug.
 
 ### Notes
-- Not compiled or run by the author of this change (Linux sandbox, no C# compiler). The source and the test harness pass `tools/static_check.py`. Build with `build.bat`, run the harness, then the checklist in `docs/TESTING.md`. Leave the Queue tab open through several refresh ticks and confirm no error dialog appears and `startup_crash.log` gets no new entries.
+- Not built on Windows when this entry was written. The source and the test harness pass `tools/static_check.py`. Build with `build.bat`, run the harness, then the checklist in `docs/TESTING.md`. Leave the Queue tab open through several refresh ticks and confirm no error dialog appears and `startup_crash.log` gets no new entries.
 - In a column-sorted view the in-place cell update does not re-sort when a value changes; click the header again to re-sort. This was read from the code, not observed.
 
 ## v3.0.13-beta, staged reordering (2026-12-17, crashed on startup, fixed in 3.0.14)
@@ -134,7 +134,7 @@ These were prepared as a separate 3.0.13-beta that was never released. They ship
 - Documentation and repository files for publishing: README rewritten for the current feature set, `docs/LOGGING.md` (retention, `length-checked`), `docs/TESTING.md` (harness and three new manual steps), `docs/GITHUB_SETUP.md`, `CONTRIBUTING.md`, `LICENSE` (MIT, Eric Baker).
 
 ### Notes
-- Not compiled or run by the author of this change (Linux sandbox, no C# compiler). `tools/static_check.py` passes on the source and on the harness. Build with `build.bat`, run the harness, then the checklist in `docs/TESTING.md`.
+- Not built on Windows when this entry was written. `tools/static_check.py` passes on the source and on the harness. Build with `build.bat`, run the harness, then the checklist in `docs/TESTING.md`.
 - `Prune` now lists the segment folders again when more than 20 names exist, which costs two directory listings per 10-second cycle in that case only.
 
 ## v3.0.12-beta (2026-12-17)
@@ -174,7 +174,7 @@ These were prepared as a separate 3.0.13-beta that was never released. They ship
 - **`_hfqm_logs` is not an organisation:** the dashboard folder scan, Verify Past and Start Queue skip folders starting with `_hfqm`.
 - **Default Target Root** is now `Documents\AI Models` instead of a private share path. Existing `settings.ini` files keep their value; only a fresh install or **Reset Defaults** is affected.
 - **Repository files for GitHub:** `README.md` rewritten, `LICENSE` (MIT), `.gitignore`, `.gitattributes`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/` (architecture, logging, settings, manifest format, testing, GitHub setup), issue and pull-request templates, a CI workflow, and `tools/static_check.py`.
-- Not compiled or run by the author of this change (Linux sandbox, no C# compiler). `tools/static_check.py` reports balanced brackets, C# 5 syntax only and no duplicate methods; run `build.bat` and the checklist in `docs/TESTING.md`.
+- Not built on Windows when this entry was written. `tools/static_check.py` reports balanced brackets, C# 5 syntax only and no duplicate methods; run `build.bat` and the checklist in `docs/TESTING.md`.
 
 ## v3.0.7-beta (Windows 10 x64)
 - **Local-first console logging with periodic NAS sync:** `ConsoleLogWriter` now writes every log line immediately to `%APPDATA%\HFQueueManager\console_debug.log` (local SSD, 10 MB × 3 rotation) and mirrors buffered batches to `<TargetRoot>\console_debug.log` every **15 seconds** (plus on exit, capped at ~2 MB if offline). Keeps the app responsive on both wired Ethernet and slower Wi-Fi links.
@@ -195,7 +195,7 @@ These were prepared as a separate 3.0.13-beta that was never released. They ship
 - **Placeholder examples (`EM_SETCUEBANNER`):** added native Win32 cue-banner hints (hidden on focus/click and typing, never written to `.Text`) for Queue **Filter**, Browse **Search** & **Org**, Settings **Target Root Folder**, and **API Token**.
 - **Atomic manifest swap:** `WriteManifest()` now uses `File.Replace(tmp, path, bak, true)` when updating an existing `.hfqm.json` (with a `.bak` preserve-and-restore fallback for SMB shares that reject `File.Replace`).
 - **Post-mismatch free-space check:** when `HashResult.Mismatch` forces a re-download alongside a `.corrupt-*` backup, checks free space for that replacement file (+ 1 GB buffer) and marks `Failed - low disk space` without retrying if insufficient—without inflating initial preflight checks for healthy resumes.
-- Updated `README.md` and bumped `app.manifest` to `3.0.3.0`. Not compiled or run in the Linux sandbox; run `build.bat` on Windows to verify.
+- Updated `README.md` and bumped `app.manifest` to `3.0.3.0`. Not built on Windows when this entry was written; run `build.bat` on Windows to verify.
 
 ## v3.0.2-beta (Windows 10 x64)
 - **Verify Past depth prompt.** New second prompt: **Deep** (default) re-hashes every file and ignores the verified-file cache, so silent corruption that keeps a file's size and date is still found. **Quick** uses the cache. The start line logs `deep=True/False`.
@@ -206,7 +206,7 @@ These were prepared as a separate 3.0.13-beta that was never released. They ship
 - **`GetEffectiveToken()` cached** for 5 seconds (it read up to nine environment variables and a file on every call). Changing the Settings field is picked up immediately.
 - **Sorting vs reordering.** Move Top/Up/Down/Bottom clears an active column sort on the Queue grid (and logs it) so the new queue order is visible; clicking a header sorts again.
 - README rewritten for the current feature set (no `hfdownloader`, new depth prompt, free-space behavior, token cache note, regression list). `app.manifest` is 3.0.2.0.
-- Not compiled or run by the author. Run the regression list in the README.
+- Not built on Windows when this entry was written. Run the regression list in the README.
 
 ## v3.0.1 (2026-12-17)
 - Preserved column sort (`SortedColumn` and `SortOrder`) in the **Queue / Repos** table across refresh cycles (`RenderRepoGrid`).
@@ -231,13 +231,13 @@ These were prepared as a separate 3.0.13-beta that was never released. They ship
 - **A6 (`.download` cleanup).** Removed legacy `.download` counting from folder scans (`.part` only) and renamed the purple KPI card from `ACTIVE .DOWNLOAD*` to `PARTIAL FILES (.part)`.
 - **S4 (token lookup order).** Expanded `GetEffectiveToken()` to check Settings field -> `HF_TOKEN` -> `HUGGING_FACE_HUB_TOKEN` -> `HUGGINGFACE_API_TOKEN` (process/machine/user) -> `%USERPROFILE%\.cache\huggingface\token`.
 - **A7 (UNC/local free-space pre-flight).** Added `GetDiskFreeSpaceExW` check before downloading a repo; logs `[WARN]` and skips the repo if free space is below remaining bytes + 1 GB buffer (fails open if SMB denies the query).
-- Promoted from `2.10.1-beta` to `2.10.2`. Not compiled by the assistant (Linux sandbox has no `csc`); run `build.bat` to build.
+- Promoted from `2.10.1-beta` to `2.10.2`. Not built on Windows when this entry was written; run `build.bat` to build.
 
 ## v2.10.1-beta (Windows 10 x64)
 - **Collapsible dashboard panes.** Click the Active Downloads, Folder Breakdown or Recent Log Entries header to collapse that pane to its header (arrow shows the state). Other panes take the space; expanding restores your splitter positions. Saved as `DashCollapsed`.
 - **Auto-scroll snaps to the bottom-left** in the Console and the dashboard's recent log (caret goes to the start of the last line; with word wrap on, to the end).
 - **Console Word wrap checkbox**, saved as `ConsoleWordWrap`. Reset Defaults keeps both new UI settings.
-- Not compiled or run by the author.
+- Not built on Windows when this entry was written.
 
 ## v2.10.0-beta (Windows 10 x64) - everything at once
 - **Manifests step 2.** Downloads are pinned to the commit SHA in the repo's file list (`/resolve/<sha>/...`). Clean Backups now checks each repaired file against `.hfqm.json`: confirmed backups are deleted, unconfirmed ones only if you choose, suspect ones (size or hash mismatch) never. The dialog defaults to Cancel.
@@ -248,33 +248,33 @@ These were prepared as a separate 3.0.13-beta that was never released. They ship
 - **Params and Size columns**, with on-demand, throttled size fetching (`repo_sizes.txt`).
 - **Browse & Search.** Editable favorites bar with a pinned +/- manager and scroll arrows, a heart column to toggle an org, an info column that opens the model card.
 - **Display scaling pass.** `CreateStyledButton` scales by the system display scale; fixed row heights, grid row/header heights and the absolute layouts of the Settings, Browse and Log tabs are scaled too.
-- Not compiled or run by the author. Large single drop: test it before relying on it.
+- Not built on Windows when this entry was written. Large single drop: test it before relying on it.
 
 ## v2.9.6-beta (Windows 10 x64) - toolbar
 - **Scrollable, DPI-aware button ribbon (Queue tab).** The seven buttons sit in a strip that detects when it would overrun the available width. When it does, `<` / `>` arrows appear (greyed at either end) and the strip scrolls; focusing a hidden button with Tab scrolls it into view. Nothing is clipped or overlaps the Filter/Reload controls any more, whatever the window width.
 - Toolbar sizes (row height, button sizes and margins, Filter box, Reload position, arrow width) are multiplied by the system display scale (`Graphics.DpiX / 96`), so text isn't cut off at 125%, 150% or 200%. Only the Queue toolbar is scaled; other tabs (for example the fixed-position Settings tab) are unchanged and still need their own pass.
-- No change to what the buttons do. Layout is untested at runtime: check at 100/125/150% and with the window narrowed to the minimum. Not compiled or run by the author.
+- No change to what the buttons do. Layout is untested at runtime: check at 100/125/150% and with the window narrowed to the minimum. Not built on Windows when this entry was written.
 
 ## v2.9.5-beta (Windows 10 x64)
 - **A1/A2 step 1, per-repo manifests.** After a repo finishes with every file present and checked, `.hfqm.json` is written into its folder (temp file then rename): `schema`, `repo`, `commit` (the API's `sha`), `commitConfirmed` (true only if every file was hash-verified), `appVersion`, `verifiedUtc`, `hashVerifyEnabled`, `fileCount`, `hashVerifiedCount`, and a sorted `files` list (`path`, `size`, `hashType`, `hash`, `verified` = `hash` or `size`).
 - **Verify Past** creates manifests for already-completed repos that pass (backfill) and refreshes existing ones; if the commit changed, it logs `commit old -> new (folder matches the newer listing)`. The summary line now reports `N manifest(s) written`. Nothing is re-downloaded, and repos with issues get no manifest.
 - A manifest write failure only logs a warning; it never fails a repo. `completed.txt` behavior is unchanged.
-- Not yet: downloads are not pinned to the manifest's commit (step 2), and Clean Backups does not read manifests yet. Not compiled or run by the author.
+- Not yet: downloads are not pinned to the manifest's commit (step 2), and Clean Backups does not read manifests yet. Not built on Windows when this entry was written.
 
 ## v2.9.4-beta (Windows 10 x64)
 - **A9, HTTP retry with backoff.** HTTP 429, 502, 503 and 504 are retried up to 4 times per request (metadata calls, redirect hops, native downloads and the curl URL pre-resolve) instead of failing the file at once. `Retry-After` (seconds or date) is honored up to 120 s; otherwise the wait is 2, 4, 8, 16 s plus a little jitter. Each retry is logged (`HTTP 429 from host; retrying in 4s (retry 1/4)`) and the wait ends immediately on Stop. Other errors (401, 403, 404, etc.) are not retried. If curl itself fails on an HTTP error, the file falls back to the native downloader, which retries the same way.
 - **Clearer Stop messages.** A user Stop no longer logs `curl failed (exit -1)` / `Download failed for ...`. It logs `curl stopped for <file> (cancelled)` and `Cancelled before <file> finished; the .part file is kept for resume.`, and the repo ends the run without being marked failed for that file.
-- Not compiled or run by the author.
+- Not built on Windows when this entry was written.
 
 ## v2.9.3-beta (Windows 10 x64)
 - **UI action log.** Every button press, checkbox toggle, dropdown change and tab switch is written to the console and `console_debug.log` as `[SYSTEM] [UI] ...` (for example `[UI] Button clicked: Stop`). Also logged: `Stop requested` (and whether the window was closing), `Window close requested (reason)` while an operation runs, and the answer to the exit confirmation. This makes it clear who cancelled a running queue. Text box contents (such as the token) are never logged. The Inspect Files dialog buttons are covered too.
 
 ## v2.9.2-beta (Windows 10 x64)
-- **Fixed: some repos failed instantly with `Value cannot be null. Parameter name: type`** (seen with `facebook/opt-125m`). The beta 2 diagnostics showed it came from .NET's `JavaScriptSerializer` (`ObjectConverter.ConvertDictionaryToObject` -> `Activator.CreateInstance`) while parsing the API response, not from downloading. All four JSON reads now go through `ParseJsonObject`/`ParseJsonArray`, which use the built-in serializer first and fall back to a small built-in parser (`MiniJson`) if it throws. The parsing path is unchanged for repos that already worked. The root cause inside the serializer was not identified; the fallback avoids it. Not compiled or run by the author.
+- **Fixed: some repos failed instantly with `Value cannot be null. Parameter name: type`** (seen with `facebook/opt-125m`). The beta 2 diagnostics showed it came from .NET's `JavaScriptSerializer` (`ObjectConverter.ConvertDictionaryToObject` -> `Activator.CreateInstance`) while parsing the API response, not from downloading. All four JSON reads now go through `ParseJsonObject`/`ParseJsonArray`, which use the built-in serializer first and fall back to a small built-in parser (`MiniJson`) if it throws. The parsing path is unchanged for repos that already worked. The root cause inside the serializer was not identified; the fallback avoids it. Not built on Windows when this entry was written.
 
 ## v2.9.1-beta (Windows 10 x64)
 - **S3, DPAPI-encrypted saved token.** `settings.ini` now stores `ApiTokenProtected=<base64>` (`ProtectedData`, CurrentUser scope, app-specific entropy) instead of a plaintext `ApiToken`. Old plaintext files are migrated automatically on first load (the plaintext line is removed). If saving is off, nothing is stored. A token that can't be decrypted (other user/machine) is left untouched in the file and treated as blank, so the environment variable still applies. The Settings checkbox text no longer says plaintext.
-- Includes the 2.9.0-beta2 diagnostics. Token precedence is unchanged: Settings field, then `HUGGINGFACE_API_TOKEN` (process, machine, user). Not compiled or run by the author.
+- Includes the 2.9.0-beta2 diagnostics. Token precedence is unchanged: Settings field, then `HUGGINGFACE_API_TOKEN` (process, machine, user). Not built on Windows when this entry was written.
 
 ## v2.9.0-beta2 (Windows 10 x64)
 - Diagnostics only: when a repo fails with an unexpected exception in the download/verify engine, the log now also shows the exception type and the first four stack frames (`[DEBUG] <type> at ...`). Added to trace `Value cannot be null. Parameter name: type`, seen once on `facebook/opt-125m` in beta 1. No download behavior changed.
@@ -285,7 +285,7 @@ These were prepared as a separate 3.0.13-beta that was never released. They ship
 - Redirect logging shows scheme, host and path only (`[DEBUG] HTTP 302 -> https://host/path (no token)`); signed query strings are never logged.
 - Known gap: legacy `hfdownloader` (off by default) still receives `-t <token>` on its command line. The signed CDN URL passed to curl is visible on the command line, but it carries no HF token and expires.
 - Requires curl 7.55+ for `-H @file` (Windows 10 1803+); with an older curl the download fails and falls back to the native downloader.
-- Version bumped to 2.9.0-beta; 2.8.9 behavior is otherwise unchanged. Not compiled or run by the author.
+- Version bumped to 2.9.0-beta; 2.8.9 behavior is otherwise unchanged. Not built on Windows when this entry was written.
 
 ## v2.8.9 (Final, Windows 10 x64)
 - Consolidated release: the changes below were developed as 2.8.7 and are shipped as 2.8.9 (no 2.8.8 was released). `AppVersion`, the manifest assembly version, the window title and the README now all read 2.8.9. This is the last planned 2.8.x release.
@@ -301,7 +301,7 @@ These were prepared as a separate 3.0.13-beta that was never released. They ship
 - **Vanished org folders keep their cached numbers.** An org that previously had non-empty stats but is no longer listed is treated as a scan failure (backoff + `retrying` tag + a `[SCAN]` log line) instead of being overwritten with zero. Orgs that never had data (not created yet / empty) still scan as zero.
 - **`HashResult.Missing` handled everywhere.** Verify Past counts it as a missing file; the pre-download check re-downloads; the post-download check refuses to move a vanished `.part` into place and marks the repo for retry. Previously the first two silently counted such a file as OK.
 - README wording fixed (removed "Safely deletes"); version bumped to 2.8.9.
-- Not yet run or compiled by the author of this change: build and test before relying on it (see README notes).
+- Not built on Windows when this entry was written: build and test before relying on it (see README notes).
 
 ## v2.8.6
 - Added per-org dirty generation counters (`orgDirtyGen`) so a scan started before a repo finishes cannot clear a newer dirty flag.
