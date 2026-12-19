@@ -12,8 +12,8 @@ Release candidate for a Windows desktop tool that discovers, queues, downloads, 
 ## Validation
 
 - GitHub Actions: static C# 5 check, Windows retention tests, Windows build passed; Windows artifact uploaded.
-- Real NAS: extensive interruption/reconnect and slow-link regression testing reported complete by the project author.
-- Screenshots demonstrate operation with a large NAS-backed model collection. See [release validation](RELEASE_VALIDATION.md) for scope and limitations.
+- Real NAS: I've finished extensive interruption, reconnect and slow-link testing on my own NAS.
+- My screenshots show it running against a large NAS-backed model collection. See [release validation](RELEASE_VALIDATION.md) for scope and limitations.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ Windows 10 or 11, .NET Framework 4.x, and `curl.exe` where available (native dow
 
 ## Installation
 
-1. Download the release asset ZIP once one is attached to the GitHub Release.
+1. Download the ZIP from the release page.
 2. Extract `HFQueueManager.exe` and `HFQueueManager.exe.config` into the same folder.
 3. Run `HFQueueManager.exe` and set **Target Root Folder** in Settings.
 4. Optionally enter a Hugging Face token for gated or private repositories.
