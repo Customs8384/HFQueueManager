@@ -19,8 +19,8 @@ This applies to the repository: issues, pull requests, discussions and any other
 
 ## Reporting
 
-To report a problem with someone's behaviour, use GitHub's private reporting or contact the maintainer by the method listed in [SECURITY.md](SECURITY.md). Reports are handled privately.
+To report a problem with someone's behaviour, use GitHub's private reporting or contact me by the method listed in [SECURITY.md](SECURITY.md). I handle reports privately.
 
 ## Enforcement
 
-The maintainer decides what is acceptable. Responses range from a reminder, to hiding or removing a comment, to blocking the account.
+I decide what is acceptable. Responses range from a reminder, to hiding or removing a comment, to blocking the account.
