@@ -4,10 +4,10 @@
 
 It keeps a long queue of repositories moving and survives the things that interrupt long downloads: dropped connections, a sleeping NAS, a closed laptop, a killed process. It is one C# source file, built with the compiler that ships with Windows. No SDK, no NuGet packages, no installer.
 
-> **Status: release candidate.** The build, the log retention tests (18 checks) and the Queue tab have been run on Windows. GitHub Actions CI has also passed the static check, log retention tests and Windows C# 5 build; the Windows build artifact was uploaded successfully. The author reports extensive real-NAS usage, including interruption/reconnection testing and retesting of a fixed slow-connection bug. Automated regression coverage remains focused on the current CI checks. Verify results on a test library before you rely on this for data you cannot download again. Not affiliated with or endorsed by Hugging Face.
+> **Status: release candidate.** I've built it and run it on Windows, including the Queue tab and the log retention tests (all 18 checks pass). GitHub Actions CI also passes the static check, the retention tests and the Windows C# 5 build, and uploads the build artifact. Beyond that, I've used it heavily on my own NAS: I've pulled the network mid-download, let the share drop and reconnect, and retested a slow-connection bug after fixing it. The automated tests only cover logging so far; everything else I've tested by hand. Please verify results on a test library before you rely on this for data you can't download again. Not affiliated with or endorsed by Hugging Face.
 
 - [About the project](ABOUT.md): the problem it solves and its design principles.
-- [The story behind it](STORY.md): why it was built.
+- [The story behind it](STORY.md): why I built it.
 
 ## Download HF Queue Manager
 
@@ -103,17 +103,17 @@ Every setting is described in [docs/SETTINGS.md](docs/SETTINGS.md).
 
 - One stream per file. The `Connections / Repo` setting is shown as unused: it is saved, but the engine does not read it.
 - Downloads come from the `main` revision, pinned to the commit seen when the repo starts.
-- Automated tests currently focus on log retention and the log mirror. The log retention harness has passed on Windows (18 checks, 0 failures), and GitHub Actions CI has passed static checks, retention tests and the Windows build. Broader automated coverage remains outstanding. Other functionality relies heavily on manual validation; the author reports extensive real-NAS SMB testing as complete.
+- The automated tests only cover log retention and the log mirror. The retention harness passes on Windows (18 checks, 0 failures), and CI passes the static check, the retention tests and the Windows build. I haven't written automated tests for the rest yet. I've tested it by hand, including a lot of SMB testing on my own NAS.
 - A hash check can only prove a file matches what Hugging Face reported. Files without a hash (small text files) are checked by size.
 - Check Updates reports that a newer commit exists; it does not download it.
 - Sizes are exact when they come from the repo's file list, the tree listing or a manifest. `usedStorage` is approximate and can include old revisions. The on-disk size is used only for repos marked Completed.
 - Parameter counts marked `~` describe a related model (the base model, or a tag), not necessarily this repo.
 - In a column-sorted Queue view, rows do not re-sort by themselves when a value changes; click the header again.
-- The build, the log harness and the manual checklist in [docs/TESTING.md](docs/TESTING.md) are the gate for the final release. A release candidate that passes them unchanged becomes the final version.
+- Before the final release, I run the build, the log harness and the manual checklist in [docs/TESTING.md](docs/TESTING.md). If this release candidate passes all three with no changes, it becomes the final version.
 
 ## Roadmap
 
-The tested v3.1.1-rc1 candidate is published with a downloadable Windows package; a separately versioned final release can follow. The author considers manual and NAS testing complete. After that: include and exclude patterns per repo, segmented downloads, long and reserved path handling, an injectable file layer for deterministic fault tests, and splitting the source into several files.
+I've published v3.1.1-rc1 as a tested release candidate with a downloadable Windows package, and I've finished my manual and NAS testing. Once it clears the release gate, I'll tag a final version. After that, I plan to add include and exclude patterns per repo, segmented downloads, better handling of long and reserved paths, an injectable file layer so I can run repeatable fault tests, and a split of the source into several files.
 
 ## License
 
