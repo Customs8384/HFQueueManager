@@ -16,8 +16,6 @@
 //   SAFETY    - a segment is never deleted unless both copies are proven identical right now (P02, P08, P10, P11).
 //   LIVENESS  - segments that ARE identical do age out in normal operation, also when they were verified in an earlier
 //               cycle (P07), and a one-sided segment never blocks that (P09).
-//
-// Not compiled or run by the author of this file (written in a Linux sandbox without a C# compiler).
 using System;
 using System.IO;
 using System.Text;
