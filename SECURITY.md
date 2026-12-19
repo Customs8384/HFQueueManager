@@ -2,9 +2,9 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for a security problem. Use GitHub's **Report a vulnerability** button on the repository's **Security** tab (private vulnerability reporting). If that is not available, contact the maintainer through the address on their GitHub profile.
+Please do not open a public issue for a security problem. Use GitHub's **Report a vulnerability** button on the repository's **Security** tab (private vulnerability reporting). If that is not available, contact me through the address on my GitHub profile.
 
-Include the version, what you found, and how to reproduce it. You will get an acknowledgement as soon as the maintainer can; this is a spare-time project, so there is no guaranteed response time.
+Include the version, what you found, and how to reproduce it. I'll acknowledge it as soon as I can; this is a spare-time project, so there is no guaranteed response time.
 
 ## Supported versions
 
