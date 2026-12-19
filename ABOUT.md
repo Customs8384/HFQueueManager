@@ -16,7 +16,7 @@ HF Queue Manager takes a library-first approach. You choose a destination, maint
 
 - **Windows is a first-class platform.** A graphical desktop workflow should not require adopting someone else's CLI-first habits.
 - **The library belongs to the user.** The archive should remain understandable independently of the program used to run a model.
-- **SMB-first reliability.** The primary development use case is network storage, including latency, interrupted access, and resumed work. Local disks matter too.
+- **SMB-first reliability.** My own setup is network storage, so that's what I test hardest: latency, interrupted access, and resumed work. Local disks matter too.
 - **Visibility is fundamental.** Progress indicators, repository lists, and logs are core capabilities, not optional polish.
 - **Integrity over appearances.** Completion and verification should be based on observed state. Problems should be surfaced rather than hidden.
 - **Less maintenance, more experimentation.** Time should be spent evaluating models, not managing their acquisition.
@@ -37,7 +37,7 @@ The current codebase includes (see [CHANGELOG.md](CHANGELOG.md) for the version)
 - A read-only check that compares completed repositories against the latest upstream commit.
 - A source-first Windows build approach targeting .NET Framework/C# 5 without NuGet packages.
 
-These are descriptions of the codebase, **not a claim that every feature has passed comprehensive Windows/SMB integration testing**.
+Automated tests cover logging only; I've tested the rest by hand, mostly on my own NAS.
 
 ## Build and use
 
@@ -45,7 +45,7 @@ See the [README](README.md) for requirements, how to build with `build.bat`, and
 
 ## Status
 
-**Release candidate.** The project is under active development. The build and the log retention tests have been run on Windows; a long run over a share is still outstanding. Use a test library and verify your results before relying on it for irreplaceable data. Documentation and release artifacts should be checked against the version of the code you download.
+**Release candidate.** The project is under active development. I build and run it on Windows, the log retention tests pass, and I've finished extensive testing on my own NAS. Use a test library and verify your results before relying on it for irreplaceable data. Documentation and release artifacts should be checked against the version of the code you download.
 
 The project is independent and is **not affiliated with or endorsed by Hugging Face**.
 
